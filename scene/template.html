@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#b5d8e2">
+<title>UNSW Sydney · 肯辛顿校区</title>
+<style>
+:root{color-scheme:light;--ink:#102e3b;--paper:rgba(254,253,242,.85);--line:rgba(21,56,69,.18);--pad:clamp(18px,2.8vw,54px)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#bad8df}
+body{font:500 13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);transition:color .4s}
+body.dark{--ink:#fff3d3;--paper:rgba(13,35,57,.8);--line:rgba(229,241,255,.21)}
+canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);image-rendering:pixelated;touch-action:none;cursor:grab;display:block}
+canvas:active{cursor:grabbing}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+button{border:0;margin:0;background:transparent;cursor:pointer;font:inherit;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;color:inherit;white-space:nowrap;border-radius:100px;gap:7px;padding:0 11px;height:39px;transition:background .18s,transform .18s,opacity .2s}
+button:hover{background:#6f9b9d2e}button:active{transform:scale(.94)}button:focus-visible,input:focus-visible{outline:2px solid #f39850;outline-offset:3px}
+#ui{pointer-events:none;position:fixed;inset:0;opacity:1;transition:opacity .3s}#ui.gone{opacity:0;visibility:hidden}
+#ui button,#ui input,.tools,.strip{pointer-events:auto}
+header{position:absolute;top:calc(env(safe-area-inset-top) + var(--pad)*.78);left:var(--pad)}
+.eyebrow{display:flex;align-items:center;gap:9px;font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.23em}
+.eyebrow i{width:21px;height:15px;background:linear-gradient(#de7749 0 50%,transparent 50% 60%,currentColor 60% 75%,transparent 75% 86%,currentColor 86%);clip-path:polygon(0 100%,0 60%,14% 60%,14% 36%,24% 36%,24% 17%,36% 17%,36% 0,63% 0,63% 17%,76% 17%,76% 36%,86% 36%,86% 60%,100% 60%,100% 100%)}
+h1{margin:5px 0 0;letter-spacing:-.046em;font:normal clamp(30px,3.25vw,60px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.05em}
+.small{font-size:12px;font-weight:600;letter-spacing:.29em;display:flex;gap:10px;align-items:center;margin-top:8px}
+.small b{height:1px;width:24px;background:currentColor;opacity:.52}
+.small em{font:11px/1.3 ui-monospace,monospace;letter-spacing:.03em;opacity:.82}
+.tools,.strip{display:flex;align-items:center;background:var(--paper);border:1px solid #ffffff38;box-shadow:0 5px 20px #12394712,0 1px 2px #1239470a;border-radius:40px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.tools{position:absolute;right:var(--pad);top:calc(env(safe-area-inset-top) + var(--pad)*.8);gap:1px;padding:3px}
+.icon{width:39px;padding:0}
+.strip{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--pad)*.85);left:50%;transform:translateX(-50%);padding:6px;gap:4px}
+#tour{background:#123946;color:#fffcdf;padding:0 17px;font-weight:600;height:41px;gap:9px}
+.dark #tour{background:#ffdc93;color:#183743}
+#tour:hover{background:#255363}.dark #tour:hover{background:#fff2ca}
+#tour svg{width:16px}
+.div{width:1px;height:19px;background:var(--line);margin:0 3px}
+#graduate.on{color:#b84926}.dark #graduate.on{color:#ffbd62}
+#save.ok{color:#2b9065}
+#startnight,#night{width:27px;padding:0}
+#startnight svg,#night svg{width:17px}
+#dusk{appearance:none;-webkit-appearance:none;height:21px;width:96px;cursor:ew-resize;margin:0;background:transparent}
+#dusk::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(90deg,#efb65b,#dd7b58 46%,#7a7ab1 70%,#2a567e)}
+#dusk::-moz-range-track{height:5px;border-radius:6px;background:linear-gradient(90deg,#efb65b,#dd7b58 46%,#7a7ab1 70%,#2a567e)}
+#dusk::-webkit-slider-thumb{appearance:none;background:#fff8df;width:13px;height:13px;border:2px solid #203e4b;box-shadow:0 1px 4px #14253644;border-radius:100%;margin-top:-4px}
+#dusk::-moz-range-thumb{background:#fff8df;width:10px;height:10px;border:2px solid #203e4b;border-radius:100%}
+#heading{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--pad)*.95);left:var(--pad);width:56px;height:56px;display:grid;place-items:center;font:600 10px ui-monospace,monospace;letter-spacing:.15em}
+#dial{width:56px;height:56px;position:absolute;transition:transform .04s linear;inset:0;stroke-width:1}
+#degree{font-weight:500;letter-spacing:.02em;opacity:.85}
+#guide{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--pad)*1.16);right:var(--pad);font-size:12px;letter-spacing:.055em;transition:opacity 1s;opacity:.84}
+#cue{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--pad)*.85 + 68px);left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.13em;padding:9px 17px;background:#0b3047c9;color:#fff8db;border-radius:30px;white-space:nowrap;display:none}
+#return{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);background:var(--paper);opacity:0;pointer-events:none}
+#return.show{opacity:.65;pointer-events:auto}
+#return.show:hover{opacity:1}
+#err{max-width:min(700px,90vw);margin:24vh auto;position:relative;background:#fffaeb;color:#15384d;padding:24px;display:none;white-space:pre-wrap;overflow:auto;max-height:50vh}
+#loading{position:absolute;top:55%;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.15em}
+@media(max-width:890px){#guide{display:none}.tools{gap:0}.tools .icon{width:36px}.strip{gap:2px}.small em,.small b{display:none}}
+@media(max-height:580px){h1{font-size:26px}.small,#guide{display:none}header{top:16px}.strip{bottom:12px}.tools{top:14px}}
+@media(max-width:650px){h1{font-size:clamp(22px,6.9vw,36px)}.eyebrow{font-size:9px;letter-spacing:.14em}.strip{width:max-content;padding:5px;max-width:calc(100vw - 12px)}.strip button{padding:0 7px;height:36px}.strip .icon{width:32px;padding:0}#dusk{width:clamp(42px,13vw,74px)}#tour{height:36px;padding:0 11px;font-size:12px;gap:5px}#graduate{font-size:12px;gap:5px}#heading{display:none}#startnight,#night{width:20px}.tools{top:calc(env(safe-area-inset-top) + 16px);right:14px}.tools .icon{height:33px;width:33px}.tools svg{width:17px}.div{margin:0 2px}.small{font-size:11px}.strip{bottom:calc(env(safe-area-inset-bottom) + 20px)}#cue{bottom:calc(env(safe-area-inset-bottom) + 80px)}}
+@media(max-width:385px){#tour svg{display:none}#graduate svg{display:none}.tools .icon{width:29px}.tools{right:8px}header{left:13px}.strip{gap:1px}}
+@media(max-width:338px){#dusk{width:31px}.div{margin:0}.strip #tour{padding:0 6px}.tools .icon{width:26px}}
+
+#tiltControl{position:absolute;top:calc(env(safe-area-inset-top) + var(--pad)*.8 + 54px);right:var(--pad);display:flex;align-items:center;gap:10px;padding:0 13px 0 15px;height:39px;border-radius:40px;color:#fff4db;background:#173e50;box-shadow:0 4px 18px #15394c26;font-size:12px;letter-spacing:.05em;white-space:nowrap;pointer-events:auto}
+#tiltControl label{font-weight:600;cursor:pointer}
+#tiltControl output{width:34px;text-align:right;font:500 12px/1.2 ui-monospace,monospace;letter-spacing:0;font-variant-numeric:tabular-nums}
+#tilt{margin:0;width:clamp(102px,8.8vw,152px);height:32px;accent-color:#ffce79;cursor:ew-resize;touch-action:pan-y;outline-offset:0;border-radius:8px;color-scheme:dark}
+#tilt:focus-visible{outline:2px solid #ffcc77}
+.dark #tiltControl{background:#ffdb91;color:#1a394f}
+.dark #tilt{accent-color:#1b4557;color-scheme:light}
+.dark #tilt:focus-visible{outline-color:#1b4557}
+@media(max-width:650px){#tiltControl{top:calc(env(safe-area-inset-top) + 65px);right:14px;height:36px;gap:6px;padding:0 10px;font-size:11px}#tiltControl output{width:28px;font-size:11px}#tilt{width:clamp(78px,23vw,106px)}}
+@media(max-height:500px) and (orientation:landscape){#tiltControl{top:60px;right:15px;height:34px;font-size:11px}}
+/* Native selector over a short label: fully keyboard / touch accessible. */
+.qualityBox{position:relative;display:flex;align-items:center;gap:6px;font-size:12px;height:37px;padding:0 11px 0 13px;border-radius:24px;cursor:pointer}
+.qualityBox:hover{background:#6f9b9d2e}
+.qualityBox:focus-within{outline:2px solid #f39850}
+.qualityBox b{font-weight:500;opacity:.65;white-space:nowrap}
+.qualityBox span{font-weight:600;white-space:nowrap}
+.qualityBox:after{content:"";width:5px;height:5px;border-right:1.4px solid;border-bottom:1.4px solid;transform:translateY(-1px) rotate(45deg)}
+#quality{opacity:0;position:absolute;inset:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+body.eco .tools,body.eco .strip{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:650px){.qualityBox{height:32px;padding:0 7px;gap:4px;font-size:11px}.qualityBox b{display:none}}
+@media(max-width:420px){.tools{right:10px}.tools .icon{width:31px}header{left:13px}h1{font-size:6.45vw}.eyebrow{letter-spacing:.08em}}
+@media(max-width:370px){.tools .icon{width:27px}.tools{right:8px}h1{font-size:6.25vw}.eyebrow{font-size:8px;gap:6px}header{left:10px}}
+@media(max-width:319px){.tools{top:calc(env(safe-area-inset-top) + 74px)}#tiltControl{top:calc(env(safe-area-inset-top) + 119px)}}
+header{isolation:isolate}
+header:before{content:"";position:absolute;z-index:-1;inset:-9px -13px;border-radius:14px;background:var(--paper);border:1px solid #ffffff30;box-shadow:0 4px 17px #17384b12}
+@media(max-width:650px){header:before{inset:-5px -7px;border-radius:10px}}
+#spots{position:absolute;left:var(--pad);top:calc(env(safe-area-inset-top) + var(--pad)*.78 + clamp(102px,6.2vw + 25px,128px));display:flex;align-items:center;gap:7px}#locate{position:relative;pointer-events:auto;display:flex;align-items:center;height:37px;padding:0 14px 0 11px;border-radius:20px;color:#202d39;background:#ffce31;gap:7px;box-shadow:0 4px 18px #15394c26;font-size:12px;font-weight:600;white-space:nowrap}
+#locate svg{width:17px}#locate b{font-size:15px;margin-top:-6px}
+#locate:focus-within{outline:2px solid #e6953c;outline-offset:3px}
+#places{pointer-events:auto;cursor:pointer;opacity:0;position:absolute;inset:0;width:100%;height:100%;font-size:16px}
+.eyebrow i{clip-path:polygon(7% 4%,93% 4%,93% 69%,50% 100%,7% 69%);background:linear-gradient(90deg,#ffcd28 0 44%,currentColor 44% 58%,#ffcd28 58%);height:19px}
+#tour,.dark #tour{background:#ffcd32;color:#1f333e}#tour:hover{color:#fff1bd}
+#tiltControl{background:#233941}
+@media(max-width:650px){#spots{top:calc(env(safe-area-inset-top) + 96px);left:13px}#locate{height:33px;padding:0 10px;gap:4px;font-size:11px}.eyebrow{font-size:8px;letter-spacing:.05em;gap:5px}.eyebrow i{height:15px;width:15px}.small{letter-spacing:.15em}h1{font-size:6.71vw}}
+@media(max-width:375px){.eyebrow{font-size:7px}.eyebrow i{width:11px}.small{font-size:10px;letter-spacing:.08em}h1{font-size:6.39vw}}
+@media(min-width:441px) and (max-width:650px){#spots{top:calc(env(safe-area-inset-top) + 113px)}}
+@media(max-height:580px){#spots{top:calc(env(safe-area-inset-top) + 77px)}h1{font-size:25px}}
+@media(max-height:420px) and (orientation:landscape){#tiltControl{height:30px}#spots{top:66px}#locate{height:31px}}
+@media(max-width:319px){#spots{top:calc(env(safe-area-inset-top) + 165px)}}
+#watchBirds{gap:5px;padding:0 13px;height:37px;font-size:12px;font-weight:600;background:#163d38;color:#fbf6d5;box-shadow:0 4px 18px #15394c26}
+#watchBirds svg{width:18px}
+#watchBirds:hover,#watchBirds[aria-pressed=true]{background:#376754;color:white}
+#fieldGuide:not([hidden]){display:grid}
+#fieldGuide{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + var(--pad)*.85 + 73px);width:min(90vw,530px);padding:13px 8px;grid-template-columns:1fr 1fr 1fr;border-radius:17px;background:#122f30e8;color:#fffdf0;box-shadow:0 6px 25px #1831262b}
+#fieldGuide div{text-align:center;white-space:nowrap;line-height:1.45}
+#fieldGuide div+div{border-left:1px solid #fff3}
+#fieldGuide i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:#f4f0de}
+#fieldGuide div:nth-child(2) i{background:#a4c2b0}
+#fieldGuide div:nth-child(3) i{background:#f4b938}
+#fieldGuide strong{font-size:15px}
+#fieldGuide span,#fieldGuide small{display:block}
+#fieldGuide span{font-size:11px;color:#d1e4d6;letter-spacing:.025em}
+#fieldGuide small{margin-top:4px;font-size:11px;color:#ecd9ad}
+@media(max-width:650px){#watchBirds{height:33px;padding:0 10px;font-size:11px}#spots{gap:5px}#fieldGuide{bottom:calc(env(safe-area-inset-bottom) + 84px);width:min(96vw,452px);padding:10px 0}#fieldGuide strong{font-size:13px}#fieldGuide span,#fieldGuide small{font-size:10px;letter-spacing:0}#fieldGuide i{width:8px;height:8px;margin-right:4px}}
+@media(max-width:395px) and (min-width:320px){#spots{top:calc(env(safe-area-inset-top) + 109px)}#fieldGuide span{font-size:9px}}
+@media(max-height:520px){#fieldGuide{bottom:calc(env(safe-area-inset-bottom) + 68px);padding:6px 1px}#fieldGuide strong{font-size:12px}#fieldGuide span{font-size:10px}#fieldGuide small{display:none}}
+@media(max-height:379px){#fieldGuide{bottom:calc(env(safe-area-inset-bottom) + 64px)}#fieldGuide span{display:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" width="1920" height="1080" aria-label="新南威尔士大学肯辛顿校区三维模型，双击靠近，点击毕业台阶抛帽" tabindex="0"></canvas>
+<div id="loading">搭建校园中…</div>
+<div id="ui">
+<header><div class="eyebrow"><i></i>SYDNEY &nbsp; / &nbsp; KENSINGTON</div><h1>UNSW Sydney</h1><div class="small">新南威尔士大学<b></b><em>33°55′ S &nbsp;151°14′ E</em></div></header>
+<div class="tools">
+<label class="qualityBox"><b>画质</b><span id="qLabel">标准</span><select id="quality" aria-label="画质">
+<option value="auto">自动调节</option>
+<option value="lite">流畅 · 720p</option>
+<option value="standard" selected>标准 · 1080p</option>
+<option value="high">高清 · 1440p</option>
+</select></label>
+<button class="icon" id="home" title="回到全景 · R" aria-label="回到全景"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+<button class="icon" id="save" title="保存无界面截图 · S" aria-label="截图"><svg viewBox="0 0 24 24"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2v-10q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button class="icon" id="hide" title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.2q6-1.2 12 6.8-1.6 2.5-3.4 4.2M6.1 6.2Q4 8 2 12q6 9 14 5.7"/><path d="M9.6 9.6a3.4 3.4 0 0 0 4.8 4.8"/></svg></button>
+</div>
+<div id="tiltControl"><label for="tilt">移轴</label><input id="tilt" type="range" title="移轴强度 · 0% 关闭，100% 原始效果" aria-label="移轴强度" min="0" max="100" step="1" value="35"><output id="tiltValue" for="tilt">35%</output></div>
+<div id="heading"><svg viewBox="0 0 56 56" id="dial"><circle cx="28" cy="28" r="20" stroke-dasharray="1 3.19" stroke-width="3"/><path d="M28 5l-4 8h8Z" stroke="none" fill="#e06740"/><path d="M5 28h5m36 0h5M28 46v5"/></svg><span id="degree">25°</span></div>
+<div id="spots"><label id="locate"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.5 4 9a8 8 0 1 1 16 0c0 5.5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg><span id="place">校园地标</span><b>⌄</b><select id="places" aria-label="直接前往校园地标"></select></label><button id="watchBirds" title="近看运动场旁的三种鸟 · G" aria-label="草地观鸟" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 18c3-1 5-6 8-10 2.4-3.4 6.1-4.1 8.1-1.3L22 9l-3.3.4C18.4 16.1 15 19 9 19H3l4-4m4 4-1 2m4-3v3m2-13h.1M8 15l5-4"/></svg>观鸟</button></div>
+<div id="fieldGuide" aria-label="校园观鸟图例" hidden>
+<div><i></i><strong>澳洲白鹮</strong><span>Australian White Ibis</span><small>长弯嘴 · 白身黑头</small></div>
+<div><i></i><strong>冠鸠</strong><span>Crested Pigeon</span><small>黑色羽冠 · 绿紫翼斑</small></div>
+<div><i></i><strong>家八哥</strong><span>Common Myna</span><small>棕身 · 黄嘴黄眼圈</small></div>
+</div>
+<div id="guide">拖动环视 · 双击靠近 · 点台阶抛帽</div>
+<div id="cue" role="status"></div>
+<div class="strip">
+<button id="tour" title="播放 46 秒导览 · T"><svg viewBox="0 0 20 20"><path d="M4 3v14l12-7Z" fill="currentColor"/></svg><span>自动导览</span></button>
+<button class="icon" id="pause" title="暂停 / 继续 · 空格" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+<span class="div"></span>
+<button id="startnight" class="icon" title="白昼" aria-label="白昼"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<input id="dusk" type="range" title="日暮" aria-label="从白昼到入夜" min="0" max="1000" step="1" value="0">
+<button id="night" class="icon" title="夜景 · N" aria-label="夜景"><svg viewBox="0 0 24 24"><path d="M20 15.4A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12.4Z"/><path d="M17.5 3v6m-3-3h6"/></svg></button>
+<span class="div"></span>
+<button id="graduate" title="到 Scientia 台阶参加毕业礼 · B"><svg viewBox="0 0 24 24"><path d="M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7"/></svg><span>抛帽</span></button>
+</div></div>
+<button class="icon" id="return" title="显示界面 · H" aria-label="显示界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg></button>
+<pre id="err"></pre>
+<script>/* CAMPUS_ENGINE */</script>
+<script>/* CAMPUS_AUDIO */</script>
+</body>
+</html>
